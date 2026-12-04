@@ -1,0 +1,36 @@
+{
+  // One Worker serves the built site (static assets) AND the /api/contact endpoint.
+  // Pages Functions cannot use the send_email binding, so this deploys as a Worker with Static Assets.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "mihirpanchal-dev",
+  "main": "worker/index.ts",
+  "compatibility_date": "2025-11-01",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "routes": [
+    { "pattern": "mihirpanchal.dev", "custom_domain": true },
+    { "pattern": "www.mihirpanchal.dev", "custom_domain": true }
+  ],
+  // Email Service binding. Restricted: this Worker can only email YOUR inbox, only from contact@mihirpanchal.dev.
+  // YOUR_EMAIL_HERE is filled in by `npm run configure` (see README).
+  "send_email": [
+    {
+      "name": "EMAIL",
+      "remote": true, // lets `wrangler dev` send real email while developing locally
+      "destination_address": "YOUR_EMAIL_HERE",
+      "allowed_sender_addresses": ["contact@mihirpanchal.dev"]
+    }
+  ],
+  "vars": {
+    "MAIL_FROM": "contact@mihirpanchal.dev",
+    "MAIL_FROM_NAME": "mihirpanchal.dev contact form",
+    "MAIL_TO": "YOUR_EMAIL_HERE",
+    "ALLOWED_ORIGINS": "https://mihirpanchal.dev,https://www.mihirpanchal.dev"
+  },
+  "observability": { "enabled": true }
+  // Optional secret (recommended): npx wrangler secret put TURNSTILE_SECRET
+}

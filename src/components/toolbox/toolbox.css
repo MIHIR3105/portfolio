@@ -1,0 +1,54 @@
+/* Brand marks: muted ink at rest, true brand colour once revealed or hovered (selective, not a rainbow). */
+.tech-logo { flex: none; --logo-c: var(--logo); }
+.tech-logo path { fill: var(--ink-2); transition: fill 0.7s var(--ease); }
+@media (prefers-color-scheme: dark) { .tech-logo { --logo-c: var(--logo-dark); } }
+
+.marquee { display: grid; gap: 22px; margin: 0 calc(var(--pad) * -1) clamp(40px, 6vw, 72px); overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.marquee__track { display: flex; width: max-content; gap: clamp(34px, 5vw, 64px); padding-right: clamp(34px, 5vw, 64px); animation: marquee 48s linear infinite; }
+.marquee__row--reverse .marquee__track { animation-direction: reverse; animation-duration: 56s; }
+.marquee:hover .marquee__track { animation-play-state: paused; }
+.marquee .tech-logo path { fill: var(--ink-2); opacity: 0.75; }
+.marquee li:hover .tech-logo path { fill: var(--logo-c); opacity: 1; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+.skill-rows { border-top: 1px solid var(--line); }
+.skill-row { display: grid; gap: 22px; padding: 30px 0 34px; border-bottom: 1px solid var(--line); }
+.skill-row__head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+.skill-row__head h3 { font-size: clamp(1.4rem, 2.2vw, 1.9rem); line-height: 1.1; letter-spacing: -0.03em; }
+.skill-row__body { display: grid; gap: 18px; }
+
+.skill-logos { display: flex; flex-wrap: wrap; gap: 10px 12px; }
+.skill { display: inline-flex; align-items: center; gap: 11px; min-height: 48px; padding: 8px 16px 8px 13px; border: 1px solid var(--line); border-radius: 99px; background: var(--bg); font-size: 0.95rem; line-height: 1.2;
+  transition: border-color 0.3s, transform 0.4s var(--ease), box-shadow 0.4s; }
+.skill:hover { border-color: var(--plum); transform: translateY(-2px); box-shadow: 0 10px 24px -16px var(--plum); }
+.skill:hover .tech-logo path { fill: var(--logo-c); }
+.reveal.is-in .skill .tech-logo path, .skill-tabs__panel.is-in .skill .tech-logo path { fill: var(--logo-c); transition-delay: calc(var(--i, 0) * 55ms + 350ms); }
+.js .reveal:not(.is-in) .skill { opacity: 0; transform: translateY(10px); }
+.skill { transition-delay: calc(var(--i, 0) * 40ms); }
+
+.skill-text { display: flex; flex-wrap: wrap; gap: 6px 0; color: var(--ink-2); font-size: 0.95rem; }
+.skill-text li { position: relative; padding-right: 18px; margin-right: 12px; }
+.skill-text li::after { content: ''; position: absolute; right: 0; top: 50%; width: 4px; height: 4px; border-radius: 50%; background: var(--violet); }
+.skill-text li:last-child::after { display: none; }
+
+@media (min-width: 900px) {
+  .skill-row { grid-template-columns: minmax(220px, 3fr) 8fr; gap: clamp(32px, 5vw, 80px); align-items: start; }
+  .skill-row__head { flex-direction: column; gap: 8px; position: sticky; top: calc(var(--header-h) + 20px); align-self: start; }
+}
+
+/* Phone: segmented tabs */
+.skill-tabs__list { display: flex; gap: 8px; margin: 0 calc(var(--pad) * -1) 22px; padding: 2px var(--pad) 8px; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; }
+.skill-tabs__list::-webkit-scrollbar { display: none; }
+.skill-tabs__tab { flex: none; min-height: 44px; padding: 0 18px; border: 1px solid var(--line); border-radius: 99px; background: var(--bg); color: var(--ink-2); font: 500 0.8125rem / 1 var(--font-mono); letter-spacing: 0.04em; scroll-snap-align: start; transition: background 0.3s, color 0.3s, border-color 0.3s; }
+.skill-tabs__tab.is-active { background: var(--plum); border-color: var(--plum); color: var(--on-plum); }
+.skill-tabs__panel { display: grid; gap: 18px; animation: tab-in 0.5s var(--ease); }
+.skill-tabs__panel h3 { font-size: 1.6rem; letter-spacing: -0.03em; }
+.skill-tabs .skill-logos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.skill-tabs .skill { border-radius: 14px; }
+@keyframes tab-in { from { opacity: 0; transform: translateY(12px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
+  .marquee__track { animation: none; }
+}

@@ -1,0 +1,10 @@
+/* Inline SVG illustrations: sizing only. Colours come from the --il-* tokens in tokens.css. */
+.illustration { width: 100%; aspect-ratio: 5 / 4; }
+.illustration svg { width: 100%; height: 100%; overflow: visible; }
+
+/* Scenes assemble piece by piece when their milestone scrolls into view. Static once settled. */
+.js .reveal:not(.is-in) .il-pc { opacity: 0; transform: translateY(22px); }
+.il-pc { transition: opacity 0.8s var(--ease), transform 1.1s var(--ease); transition-delay: calc(var(--i) * 90ms + 200ms); }
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal:not(.is-in) .il-pc { opacity: 1; transform: none; }
+}

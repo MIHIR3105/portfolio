@@ -1,0 +1,44 @@
+/* About: story chapters, experience counter and the globe. */
+.about__title { max-width: 14ch; }
+.about__grid { display: grid; gap: 40px; margin-top: clamp(28px, 4vw, 52px); }
+.about__chapter + .about__chapter { margin-top: clamp(32px, 5vw, 56px); }
+.about__label { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; color: var(--plum); }
+.about__label::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+.about__p { max-width: 62ch; margin-bottom: 1.1em; color: var(--ink-2); font-size: var(--fs-lead); line-height: 1.62; }
+.about__chapter:first-child .about__p:first-of-type { color: var(--ink); }
+/* Experience counter */
+.experience { margin-top: clamp(28px, 4vw, 44px); padding-top: 24px; border-top: 1px solid var(--line); --odometer-size: clamp(2rem, 3.4vw, 2.6rem); }
+.experience__label { color: var(--plum); }
+.experience__value { display: flex; align-items: center; gap: 4px 6px; margin: 12px 0 10px; }
+.experience__unit { margin: 0 10px 0 2px; font-size: 0.74rem; }
+.experience__employers { text-transform: none; letter-spacing: 0.02em; font-size: 0.78rem; }
+
+/* Globe */
+.globe { margin: 0 auto; max-width: 520px; }
+.globe svg { width: 100%; height: auto; overflow: visible; }
+.globe__grid { fill: none; stroke: var(--violet); stroke-width: 1; opacity: 0.55; }
+.globe__rim { stroke: var(--plum); stroke-width: 1.5; }
+.globe__meridian { transform-box: fill-box; transform-origin: center; animation: spin-meridian 14s linear infinite; }
+.globe__meridian--1 { animation-delay: -7s; }
+@keyframes spin-meridian { 0% { transform: scaleX(1); } 50% { transform: scaleX(0.03); } 100% { transform: scaleX(1); } }
+.globe__route-base { fill: none; stroke: var(--violet); stroke-width: 1.6; stroke-dasharray: 3 7; stroke-linecap: round; }
+.globe__route { fill: none; stroke: var(--plum); stroke-width: 2.6; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
+.js .globe:not(.is-in) .globe__route { stroke-dashoffset: 1; }
+.globe.is-in .globe__route { animation: route-draw 2.2s var(--ease-in-out) 0.3s both; }
+@keyframes route-draw { from { stroke-dashoffset: 1; } }
+.globe__traveller { fill: var(--plum); filter: drop-shadow(0 0 6px var(--plum)); }
+.globe__years { font: 500 12px var(--font-mono); letter-spacing: 0.08em; fill: var(--plum); }
+.globe__dot { fill: var(--plum); }
+.globe__code { font: 600 12px var(--font-mono); letter-spacing: 0.06em; fill: var(--on-plum); }
+.globe__pulse { fill: none; stroke: var(--plum); stroke-width: 1.4; transform-box: fill-box; transform-origin: center; animation: node-ring 2.8s var(--ease) infinite; }
+.globe__node:nth-of-type(2) .globe__pulse { animation-delay: -1.4s; }
+@keyframes node-ring { 0% { transform: scale(0.8); opacity: 0.9; } 100% { transform: scale(1.9); opacity: 0; } }
+
+
+@media (min-width: 900px) {
+  .about__grid { grid-template-columns: 6fr 5fr; gap: clamp(60px, 8vw, 120px); align-items: start; }
+  .about__side { position: sticky; top: calc(var(--header-h) + 40px); }
+}
+@media (min-width: 560px) and (max-width: 899px) {
+  .globe { max-width: 440px; }
+}

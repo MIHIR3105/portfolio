@@ -1,0 +1,95 @@
+/* ==========================================================================
+   Project explorer: a tab row picks the project, the selected panel fades in below.
+   ========================================================================== */
+
+/* ---------- Tabs ---------- */
+.project-tabs {
+  display: grid; grid-auto-flow: column; grid-auto-columns: minmax(150px, 1fr); overflow-x: auto; scrollbar-width: none;
+  margin-bottom: clamp(28px, 4vw, 52px);
+}
+.project-tabs::-webkit-scrollbar { display: none; }
+.project-tab {
+  position: relative; display: grid; gap: 8px; align-content: start; min-height: 44px; padding: 16px 20px 20px 0; text-align: left;
+  background: none; border: 0; box-shadow: inset 0 -1px 0 var(--line); color: var(--ink-2); transition: color 0.3s;
+}
+.project-tab__index { font-size: 0.75rem; color: var(--ink-2); transition: color 0.3s; }
+.project-tab__label { white-space: nowrap; font: 600 clamp(1rem, 1.6vw, 1.3rem) / 1.15 var(--font-display); letter-spacing: -0.025em; }
+.project-tab::after {
+  content: ''; position: absolute; left: 0; right: 20px; bottom: 0; height: 2px; background: var(--plum);
+  transform: scaleX(0); transform-origin: left; transition: transform 0.55s var(--ease);
+}
+.project-tab:hover, .project-tab.is-active { color: var(--ink); }
+.project-tab.is-active .project-tab__index { color: var(--plum); }
+.project-tab.is-active::after { transform: scaleX(1); }
+
+/* ---------- Panels: stacked in one grid cell so the tallest sets the height ---------- */
+.project-stack { display: grid; }
+.project-panel {
+  grid-area: 1 / 1; display: grid; gap: clamp(20px, 3vw, 32px); align-content: start; min-width: 0;
+  grid-template-areas: 'head' 'stage' 'info';
+  opacity: 0; visibility: hidden; transform: translateY(14px);
+  transition: opacity 0.3s ease, transform 0.3s ease, visibility 0s 0.3s;
+}
+.project-panel.is-active {
+  opacity: 1; visibility: visible; transform: none;
+  transition: opacity 0.6s ease 0.1s, transform 0.7s var(--ease) 0.1s, visibility 0s;
+}
+.project__head { grid-area: head; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 clamp(16px, 2.6vw, 36px); align-items: end; }
+.project__num { font-size: clamp(3.6rem, 9vw, 6.6rem); line-height: 0.8; letter-spacing: -0.06em; }
+.project__headline { font-size: clamp(2rem, 5.4vw, 4.6rem); line-height: 0.98; letter-spacing: -0.045em; text-wrap: balance; }
+.project__name { margin-top: 10px; text-transform: none; letter-spacing: 0.02em; font-size: 0.82rem; }
+.project__stage { grid-area: stage; min-width: 0; }
+.project__info { grid-area: info; display: grid; gap: 22px 40px; align-content: start; min-width: 0; }
+.project__frame {
+  position: relative; padding: clamp(10px, 1.6vw, 18px); border: 1px solid var(--line); border-radius: calc(var(--radius) + 6px);
+  background: var(--panel); transition: transform 0.35s var(--ease), box-shadow 0.4s; transform-style: preserve-3d;
+}
+.project__frame:hover { box-shadow: 0 30px 60px -30px color-mix(in srgb, var(--plum) 55%, transparent); }
+.project__frame svg { width: 100%; height: auto; }
+.project__summary { color: var(--ink-2); font-size: var(--fs-lead); line-height: 1.55; max-width: 60ch; }
+.metrics--compact { margin: 20px 0 0; padding: 16px 0; }
+.project__points li { position: relative; padding: 7px 0 7px 22px; color: var(--ink); font-size: 0.97rem; line-height: 1.55; max-width: 62ch; }
+.project__points li::before { content: ''; position: absolute; left: 2px; top: 1.05em; width: 8px; height: 1px; background: var(--plum); }
+.project__points { margin-bottom: 18px; }
+.project__links { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 18px; }
+.project__next {
+  display: inline-flex; align-items: center; gap: 10px; min-height: 44px; margin-top: 14px; padding: 0; background: none; border: 0; color: var(--plum);
+  text-transform: none; letter-spacing: 0.02em; text-align: left;
+}
+.project__next svg { transition: transform 0.35s var(--ease); }
+.project__next:hover svg { transform: translateX(5px); }
+
+/* ---------- Diagram styling (theme-aware, shared by all four) ---------- */
+.diagram-box { fill: var(--bg); stroke: var(--violet); stroke-width: 1.5; }
+.diagram-box--accent { stroke: var(--plum); stroke-width: 1.8; fill: color-mix(in srgb, var(--plum) 9%, var(--bg)); }
+.diagram-lane { fill: color-mix(in srgb, var(--violet) 16%, transparent); stroke: var(--violet); stroke-dasharray: 4 5; }
+.diagram-label { font: 600 13px var(--font-display); fill: var(--ink); letter-spacing: -0.01em; }
+.diagram-sub { font: 500 10.5px var(--font-mono); fill: var(--ink-2); }
+.diagram-cap { font: 500 10.5px var(--font-mono); fill: var(--plum); letter-spacing: 0.12em; }
+.diagram-flow { fill: none; stroke: var(--plum); stroke-width: 1.6; stroke-dasharray: 5 6; opacity: 0.9; }
+.diagram-flow--dim { opacity: 0.45; }
+.diagram-badge { fill: var(--plum); }
+.diagram-badge-text { font: 500 11px var(--font-mono); fill: var(--on-plum); letter-spacing: 0.04em; }
+.diagram-px { fill: var(--plum); }
+.diagram-bubble { fill: var(--violet); opacity: 0.55; }
+.diagram-bubble--me { fill: var(--plum); opacity: 0.9; }
+.diagram-live { fill: #3fb27f; }
+
+.project-panel.is-active .diagram-flow { animation: flow 1.6s linear infinite; }
+.project-panel.is-active .diagram-live { animation: blink 1.8s ease-in-out infinite; }
+@keyframes flow { to { stroke-dashoffset: -22; } }
+@keyframes blink { 50% { opacity: 0.25; } }
+@media (prefers-reduced-motion: reduce) { .project-panel.is-active .diagram-flow, .project-panel.is-active .diagram-live { animation: none; } }
+
+/* ---------- Tablet / desktop ---------- */
+@media (min-width: 720px) {
+  .project__info { grid-template-columns: 1fr 1fr; }
+}
+@media (min-width: 1100px) {
+  .project-panel { grid-template-columns: minmax(0, 1fr) 372px; grid-template-areas: 'head head' 'stage info'; column-gap: clamp(36px, 4vw, 60px); }
+  .project__info { grid-template-columns: 1fr; gap: 20px; }
+  .project__summary { font-size: 1.08rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .project-panel, .project-panel.is-active { transform: none; transition: opacity 0.2s ease, visibility 0s; }
+}

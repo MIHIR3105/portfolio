@@ -1,0 +1,69 @@
+/* ==========================================================================
+   Design tokens. Change a value here and it changes everywhere.
+   Colour proportions: ~78% light surfaces, ~14% ink, ~8% plum / violet.
+   ========================================================================== */
+:root {
+  color-scheme: light dark;
+
+  /* Colour */
+  --bg: #faf9fc;
+  --bg-2: #f4f1f8;
+  --panel: #ebe7f1;
+  --plum: #7251a3;
+  --violet: #b5a2d5;
+  --ink: #27232d;
+  --ink-2: #625c69;
+  --line: #e5dfed;
+  --white: #ffffff;
+  --on-plum: #faf9fc;
+  --glass: color-mix(in srgb, var(--bg) 82%, transparent);
+
+  /* Illustration palette (consumed by the SVG scenes, see src/lib/iso.ts) */
+  --il-lilac-t: #eee7f8; --il-lilac-l: #d6c9ec; --il-lilac-r: #b8a6d8;
+  --il-violet-t: #d9ceef; --il-violet-l: #b5a2d5; --il-violet-r: #957fc0;
+  --il-plum-t: #a183d1; --il-plum-l: #7251a3; --il-plum-r: #563b80;
+  --il-panel-t: #f4f1f9; --il-panel-l: #e5def0; --il-panel-r: #d2c8e3;
+  --il-ink-t: #5e566b; --il-ink-l: #3b3446; --il-ink-r: #27232d;
+  --il-cream: #fff7ea; --il-glow: #ffffff; --il-void: #2e2540;
+  --il-accent: #7251a3; --il-soft: #b5a2d5; --il-line: #ffffff; --il-shadow: #27232d;
+
+  /* Type */
+  --font-display: 'Space Grotesk', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-body: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+  --fs-hero: clamp(3rem, 12.2vw, 10.25rem);
+  --fs-h2: clamp(2.35rem, 7.4vw, 6.25rem);
+  --fs-h3: clamp(1.55rem, 3.2vw, 2.4rem);
+  --fs-lead: clamp(1.08rem, 1.5vw, 1.3rem);
+  --fs-body: clamp(1rem, 1.05vw, 1.0625rem);
+  --fs-meta: 0.8125rem; /* 13px: mono labels stay legible */
+
+  /* Layout */
+  --pad: clamp(20px, 5vw, 72px);
+  --max: 1360px;
+  --section-y: clamp(68px, 7vw, 96px);
+  --radius: 14px;
+  --radius-sm: 10px;
+  --header-h: 68px;
+  --dock-h: 72px;
+
+  /* Motion */
+  --ease: cubic-bezier(0.2, 0.7, 0.1, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #17141c; --bg-2: #1e1a25; --panel: #2a2433;
+    --plum: #b39ae0; --violet: #7251a3;
+    --ink: #f1eef6; --ink-2: #a9a2b3; --line: #352e40; --white: #17141c;
+    --on-plum: #17141c;
+    --il-lilac-t: #4a3d63; --il-lilac-l: #3d3252; --il-lilac-r: #2f2641;
+    --il-violet-t: #7c64a8; --il-violet-l: #62498f; --il-violet-r: #4b3573;
+    --il-plum-t: #c3a9ee; --il-plum-l: #a186d6; --il-plum-r: #7a5fae;
+    --il-panel-t: #2f2839; --il-panel-l: #292331; --il-panel-r: #221d2a;
+    --il-ink-t: #8b819c; --il-ink-l: #675d78; --il-ink-r: #4a4258;
+    --il-cream: #ffe9c7; --il-void: #120e19; --il-accent: #b39ae0; --il-soft: #8f77bd; --il-shadow: #000;
+  }
+}
