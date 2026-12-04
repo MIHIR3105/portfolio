@@ -2,7 +2,7 @@
   // One Worker serves the built site (static assets) AND the /api/contact endpoint.
   // Pages Functions cannot use the send_email binding, so this deploys as a Worker with Static Assets.
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "mihirpanchal-dev",
+  "name": "portfolio",
   "main": "worker/index.ts",
   "compatibility_date": "2025-11-01",
   "assets": {
@@ -21,14 +21,14 @@
     {
       "name": "EMAIL",
       "remote": true, // lets `wrangler dev` send real email while developing locally
-      "destination_address": "YOUR_EMAIL_HERE",
+      "destination_address": "mihir58panchal@gmail.com",
       "allowed_sender_addresses": ["contact@mihirpanchal.dev"]
     }
   ],
   "vars": {
     "MAIL_FROM": "contact@mihirpanchal.dev",
     "MAIL_FROM_NAME": "mihirpanchal.dev contact form",
-    "MAIL_TO": "YOUR_EMAIL_HERE",
+    "MAIL_TO": "mihir58panchal@gmail.com",
     "ALLOWED_ORIGINS": "https://mihirpanchal.dev,https://www.mihirpanchal.dev"
   },
   "observability": { "enabled": true }
