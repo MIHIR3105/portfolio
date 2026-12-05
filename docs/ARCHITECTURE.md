@@ -30,7 +30,7 @@ Native scrolling only. Two small hooks add polish without taking over the scroll
 - `useScrollSpy` - an IntersectionObserver that highlights the current nav item.
 - `useTimelineProgress` - fills the timeline rail and lights each node the moment the fill reaches it. Node positions are measured once (and on resize), so a scroll tick is arithmetic plus a single `transform` write; nothing is read from the layout while scrolling.
 
-Rules that keep the page smooth: no CSS custom properties written on large containers, no animated `background-clip: text`, no layout reads inside scroll handlers.
+Rules that keep the page smooth: no pinned (`position: sticky`) artwork beside long text, so nothing drifts while you read; no CSS custom properties written on large containers; no animated `background-clip: text`; no layout reads inside scroll handlers. The only sticky element is the phone year scrubber.
 
 ## Projects
 

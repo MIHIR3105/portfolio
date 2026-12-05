@@ -36,8 +36,7 @@
 
 
 @media (min-width: 900px) {
-  .about__grid { grid-template-columns: 6fr 5fr; gap: clamp(60px, 8vw, 120px); align-items: start; }
-  .about__side { position: sticky; top: calc(var(--header-h) + 40px); }
+  .about__grid { grid-template-columns: 6fr 5fr; gap: clamp(60px, 8vw, 120px); align-items: center; }
 }
 @media (min-width: 560px) and (max-width: 899px) {
   .globe { max-width: 440px; }

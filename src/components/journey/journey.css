@@ -67,7 +67,6 @@
   .timeline, .next { --rail-x: 18px; }
   .milestone { grid-template-columns: minmax(220px, 5fr) 6fr; column-gap: clamp(28px, 4vw, 56px); padding-left: 76px; align-items: start; }
   .milestone__node { top: 22px; }
-  .milestone__visual { position: sticky; top: calc(var(--header-h) + 24px); }
   .milestone__year { font-size: clamp(5rem, 12vw, 8rem); }
   .milestone__art { margin-left: 0; }
 }

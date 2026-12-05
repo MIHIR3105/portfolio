@@ -34,7 +34,7 @@
 
 @media (min-width: 900px) {
   .skill-row { grid-template-columns: minmax(220px, 3fr) 8fr; gap: clamp(32px, 5vw, 80px); align-items: start; }
-  .skill-row__head { flex-direction: column; gap: 8px; position: sticky; top: calc(var(--header-h) + 20px); align-self: start; }
+  .skill-row__head { flex-direction: column; gap: 8px; align-self: start; }
 }
 
 /* Phone: segmented tabs */
