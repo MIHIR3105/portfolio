@@ -54,8 +54,6 @@ export interface Skill {
 export interface SkillGroup {
   id: string;
   title: string;
-  /** Optional one-line explanation shown under the category title. */
-  note?: string;
   /** Short label used by the category tab in the Skills section (falls back to `title`). */
   tab?: string;
   items: Skill[];

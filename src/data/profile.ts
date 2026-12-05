@@ -26,16 +26,14 @@ export const aboutCopy = {
     {
       label: 'My story',
       paragraphs: [
-        'It started as a question I still have not stopped asking: why does one program hold up under load while another, written by someone just as careful, falls over? In 2019 I went looking for the answer at Vishwakarma Government Engineering College, in rooms full of algorithms, operating systems and databases, where the theory was clean and the answers fit on a whiteboard.',
-        'In January 2021 the whiteboard ended. While I was still finishing my degree, I joined Space Infolab as a software engineer and met the real thing: Java systems already in production, with people depending on them. Almost three years went into the quieter craft of changing a living system without breaking it, which meant modernising the code, building interfaces and pipelines around it, and keeping it fast and tested enough for the next engineer to trust.',
-        'In 2024 I carried that question to Canada for a Master of Engineering in Software Engineering at Concordia: a new country, new winters, the same habit of asking what happens when things get big. In 2026 I joined AllState as an AI Software Engineer, where the question has a new twist: how do you build a system that learns and still behaves like one you can rely on?',
+        'It started with a question I never stopped asking: why does one program survive real load while another, just as carefully written, falls over? In 2019 I went looking for answers at Vishwakarma Government Engineering College, where everything still fit on a whiteboard.',
+        'In January 2021 the whiteboard ended. I joined Space Infolab while finishing my degree and spent almost three years learning to change a living Java system without breaking it. In 2024 I took the question to Concordia in Canada: new country, new winters. In 2026 it became my job at AllState: how do you build a system that learns and still behaves like one you can rely on?',
       ],
     },
     {
       label: 'As a software engineer',
       paragraphs: [
-        'I work backend-first: Java and Spring Boot services, REST APIs and relational data, with AWS, Docker, Kubernetes and CI/CD around them to get the work into production.',
-        'Lately that includes AI. I wire language models into those services and check what comes back, so the application stays dependable when an answer is incomplete or unsupported.',
+        'I work backend-first: Java and Spring Boot services, REST APIs and relational data, with AWS, Docker, Kubernetes and CI/CD around them. Lately I wire language models into those services and check what comes back, so the application stays dependable when an answer is incomplete.',
       ],
     },
   ],

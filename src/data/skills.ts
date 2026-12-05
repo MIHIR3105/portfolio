@@ -51,9 +51,8 @@ export const skillGroups: SkillGroup[] = [
   },
   {
     id: 'assistants',
-    title: 'AI agents in my workflow',
+    title: 'AI agents I use',
     tab: 'AI agents',
-    note: 'Day-to-day assistants for coding help and productivity. Tools I work with, not things I ship.',
     items: [
       { name: 'Claude', logo: 'claude' },
       { name: 'OpenAI', logo: 'openai' },

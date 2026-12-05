@@ -37,18 +37,9 @@ p { text-wrap: pretty; }
 .wrap { width: 100%; max-width: var(--max); margin-inline: auto; padding: var(--section-y) var(--pad); }
 .section--tint { background: var(--bg-2); }
 
-/* ---------- Section sheets ----------
-   Every section after the hero is a sheet that slides over the one before it with rounded top corners.
-   Backgrounds alternate (plain, tint, plain, tint, ...), so each hand-over is visible without a line. */
-:root { --sheet-radius: clamp(28px, 5vw, 64px); }
-main > section:not(:first-child) {
-  position: relative; margin-top: calc(-1 * var(--sheet-radius)); border-radius: var(--sheet-radius) var(--sheet-radius) 0 0;
-  box-shadow: 0 -22px 44px -30px color-mix(in srgb, var(--plum) 40%, transparent);
-  /* A soft plum glow along the top edge keeps the hand-over visible in dark mode too. */
-  background-image: linear-gradient(180deg, color-mix(in srgb, var(--plum) 9%, transparent), transparent 140px);
-}
-/* The corners cover the bottom of the previous section, so give the content that much extra room at the top. */
-main > section:not(:first-child) > .wrap:first-child { padding-top: calc(var(--section-y) + var(--sheet-radius)); }
+/* ---------- Section rhythm ----------
+   Sections alternate between the plain page colour and a soft tint (About, Projects use `.section--tint`),
+   so every hand-over is visible without a line or a decorative edge. */
 
 .mono {
   font: 500 var(--fs-meta) / 1.45 var(--font-mono);
