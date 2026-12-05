@@ -18,6 +18,7 @@ export function ContactForm() {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [status, setStatus] = useState<Status>('idle');
   const [serverError, setServerError] = useState('');
+  const [errorCode, setErrorCode] = useState('');
   const ts = useTurnstile(profile.turnstileSiteKey);
 
   const set = (k: keyof typeof empty) => (e: { target: { value: string } }) => {
@@ -41,6 +42,7 @@ export function ContactForm() {
     }
     setStatus('sending');
     setServerError('');
+    setErrorCode('');
     const result = await sendContact({ ...values, turnstileToken: ts.token || undefined });
     if (result.ok) {
       setStatus('success');
@@ -49,6 +51,7 @@ export function ContactForm() {
     } else {
       setStatus('error');
       setServerError(result.error);
+      setErrorCode(result.code ?? '');
       if (result.fields) setErrors(result.fields);
       ts.reset();
     }
@@ -150,6 +153,7 @@ export function ContactForm() {
                   You can also write to <a href={`mailto:${profile.email}`}>{profile.email}</a>.
                 </>
               )}
+              {errorCode && <span className="contact-form__code mono">Reference: {errorCode}</span>}
             </>
           )}
         </p>

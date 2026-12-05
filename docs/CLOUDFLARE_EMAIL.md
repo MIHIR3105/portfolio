@@ -53,6 +53,22 @@ The form then shows the widget and the Worker rejects submissions without a vali
 Local: `npm run build && npx wrangler dev`, open http://localhost:8787, send a message (`remote: true` makes it send real mail).
 Live: submit the form on your domain; the message should arrive with **Reply-To set to the visitor**.
 
+## 7. If the form shows an error: read the "Reference" code
+When sending fails, the form now prints **Reference: CODE** under the message. The same code is in the Worker logs
+(dashboard → Workers → `portfolio` → Logs, or `npx wrangler tail portfolio`). What to do:
+
+| Code / status | Meaning | Fix |
+|---|---|---|
+| `E_SENDER_DOMAIN_NOT_AVAILABLE` | Domain is not onboarded for sending | Section 2: Onboard Domain under Email Sending |
+| `E_EMAIL_SENDING_NOT_READY` | DNS records still propagating | Wait 5–15 min (up to 24 h) and retry |
+| `E_RECIPIENT_NOT_ALLOWED` / `E_RECIPIENT_PLAN_RESTRICTED` | Free plan only sends to verified addresses | Email Routing → Destination addresses: verify your inbox (click the emailed link), or move to the Paid plan |
+| `E_SENDER_NOT_VERIFIED` | Sender address not accepted | Keep `MAIL_FROM` on the onboarded domain |
+| `E_RATE_LIMIT_EXCEEDED` | Too many sends | Wait, then retry |
+| HTTP 403 | Page Origin not in `ALLOWED_ORIGINS` | Test on `mihirpanchal.dev`, not the `*.workers.dev` preview, or add that origin to `ALLOWED_ORIGINS` |
+
+**One restriction key only.** The `send_email` binding accepts a single restriction: `destination_address`,
+`allowed_destination_addresses` or `allowed_sender_addresses`. Keep only `destination_address` in `wrangler.jsonc`.
+
 ## Built-in protections
 Origin allow-list · JSON only · 20 kB cap · honeypot field · per-IP throttle (5 per 10 min, best effort) ·
 header-injection stripping · HTML-escaped email body · Turnstile (optional) · error codes mapped to friendly messages.

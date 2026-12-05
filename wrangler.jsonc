@@ -22,7 +22,6 @@
       "name": "EMAIL",
       "remote": true, // lets `wrangler dev` send real email while developing locally
       "destination_address": "mihir58panchal@gmail.com",
-      "allowed_sender_addresses": ["contact@mihirpanchal.dev"]
     }
   ],
   "vars": {

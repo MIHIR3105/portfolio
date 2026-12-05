@@ -59,6 +59,7 @@ function Rows() {
         <Reveal key={g.id} className="skill-row" delay={i % 2 ? 60 : 0}>
           <div className="skill-row__head">
             <h3>{g.title}</h3>
+            {g.note && <p className="skill-row__note">{g.note}</p>}
           </div>
           <div className="skill-row__body">
             <SkillList group={g} />
@@ -86,12 +87,13 @@ function Tabs() {
             className={cx('skill-tabs__tab', g.id === active && 'is-active')}
             onClick={() => setActive(g.id)}
           >
-            {g.title.split(/[,&]/)[0].trim()}
+            {g.tab ?? g.title.split(/[,&]/)[0].trim()}
           </button>
         ))}
       </div>
       <div id="skill-panel" role="tabpanel" aria-labelledby={`tab-${group.id}`} key={group.id} className="skill-tabs__panel is-in">
         <h3>{group.title}</h3>
+        {group.note && <p className="skill-row__note">{group.note}</p>}
         <SkillList group={group} />
       </div>
     </div>
@@ -101,7 +103,7 @@ function Tabs() {
 export function Toolbox() {
   const viewport = useViewport();
   return (
-    <section id="toolbox" className="toolbox section--tint" aria-labelledby="toolbox-title">
+    <section id="toolbox" className="toolbox" aria-labelledby="toolbox-title">
       <div className="wrap">
         <div className="section-head">
           <Reveal className="eyebrow">04 — Skills</Reveal>

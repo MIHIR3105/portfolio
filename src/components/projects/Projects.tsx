@@ -36,7 +36,7 @@ export function Projects() {
   };
 
   return (
-    <section id="work" className="projects" aria-labelledby="work-title">
+    <section id="work" className="projects section--tint" aria-labelledby="work-title">
       <div className="wrap">
         <div className="section-head">
           <Reveal className="eyebrow">03 — Projects</Reveal>

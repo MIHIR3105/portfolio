@@ -5,8 +5,8 @@ import { ExperienceCounter } from './ExperienceCounter';
 import './about.css';
 
 /**
- * About: two short chapters ("My story", "As a software engineer"), an animated globe on the right
- * and a live counter of professional experience. Copy lives in `aboutCopy` (src/data/profile.ts).
+ * About: two short chapters ("My story", "As a software engineer") on the left; on the right one card holding
+ * the animated globe and a live counter of professional experience. Copy lives in `aboutCopy` (src/data/profile.ts).
  */
 export function About() {
   const [a, b, c] = aboutCopy.heading;
@@ -34,13 +34,13 @@ export function About() {
                 ))}
               </div>
             ))}
-            <Reveal delay={160}>
-              <ExperienceCounter />
-            </Reveal>
           </div>
 
           <Reveal className="about__side" delay={140}>
-            <JourneyGlobe />
+            <div className="orbit-card">
+              <JourneyGlobe />
+              <ExperienceCounter />
+            </div>
           </Reveal>
         </div>
       </div>

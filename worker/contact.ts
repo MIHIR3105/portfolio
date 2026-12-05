@@ -156,6 +156,7 @@ export async function handleContact(request: Request, env: Env): Promise<Respons
     const mapped = mapSendError(err);
     // Log the error code only (never the visitor's message or address).
     console.error('contact: email send failed', mapped.code ?? (err instanceof Error ? err.name : 'unknown'));
-    return json({ ok: false, error: mapped.message }, mapped.status);
+    // The error code is not sensitive; the form shows it so a failure can be diagnosed straight from the page.
+    return json({ ok: false, error: mapped.message, code: mapped.code ?? (err instanceof Error ? err.name : 'UNKNOWN') }, mapped.status);
   }
 }

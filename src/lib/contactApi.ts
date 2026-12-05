@@ -8,7 +8,7 @@ export interface ContactPayload {
   turnstileToken?: string;
 }
 
-export type ContactResult = { ok: true } | { ok: false; error: string; fields?: Record<string, string> };
+export type ContactResult = { ok: true } | { ok: false; error: string; fields?: Record<string, string>; code?: string };
 
 /**
  * Posts to the Worker (see worker/index.ts). Success is reported ONLY when the Worker confirms the email
@@ -24,9 +24,9 @@ export async function sendContact(payload: ContactPayload): Promise<ContactResul
       body: JSON.stringify(payload),
       signal: controller.signal,
     });
-    const data = (await res.json().catch(() => null)) as { ok?: boolean; error?: string; fields?: Record<string, string> } | null;
+    const data = (await res.json().catch(() => null)) as { ok?: boolean; error?: string; fields?: Record<string, string>; code?: string } | null;
     if (res.ok && data?.ok) return { ok: true };
-    return { ok: false, error: data?.error ?? `The message could not be sent (HTTP ${res.status}).`, fields: data?.fields };
+    return { ok: false, error: data?.error ?? `The message could not be sent (HTTP ${res.status}).`, fields: data?.fields, code: data?.code };
   } catch (err) {
     const aborted = err instanceof DOMException && err.name === 'AbortError';
     return { ok: false, error: aborted ? 'The request timed out. Please try again.' : 'Network error. Check your connection and try again.' };

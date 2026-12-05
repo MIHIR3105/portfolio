@@ -5,11 +5,8 @@ import type { TechLogoId } from './techLogos.generated';
 export const skillGroups: SkillGroup[] = [
   {
     id: 'backend',
-    title: 'Backend & microservices',
+    title: 'Backend',
     items: [
-      { name: 'Microservices architecture' },
-      { name: 'RESTful APIs' },
-      { name: 'gRPC' },
       { name: 'GraphQL', logo: 'graphql' },
       { name: 'Node.js', logo: 'nodejs' },
       { name: 'Express.js', logo: 'express' },
@@ -45,19 +42,21 @@ export const skillGroups: SkillGroup[] = [
   },
   {
     id: 'ai',
-    title: 'AI, LLM & agentic',
+    title: 'AI & LLM frameworks',
+    tab: 'LLM',
     items: [
-      { name: 'Generative AI integration' },
-      { name: 'RAG architecture' },
       { name: 'LangChain', logo: 'langchain' },
-      { name: 'LlamaIndex' },
-      { name: 'Vector databases' },
-      { name: 'OpenAI API', logo: 'openai' },
-      { name: 'Claude API', logo: 'claude' },
       { name: 'Hugging Face', logo: 'huggingface' },
-      { name: 'Prompt engineering' },
-      { name: 'Semantic search' },
-      { name: 'Model evaluation & fine-tuning basics' },
+    ],
+  },
+  {
+    id: 'assistants',
+    title: 'AI agents in my workflow',
+    tab: 'AI agents',
+    note: 'Day-to-day assistants for coding help and productivity. Tools I work with, not things I ship.',
+    items: [
+      { name: 'Claude', logo: 'claude' },
+      { name: 'OpenAI', logo: 'openai' },
     ],
   },
   {
@@ -127,5 +126,5 @@ export const skillGroups: SkillGroup[] = [
 /** The marquee: a recognisable cross-section of the stack. */
 export const marqueeLogos: TechLogoId[][] = [
   ['java', 'springboot', 'python', 'react', 'typescript', 'nextjs', 'nodejs', 'graphql', 'fastapi', 'redux', 'tailwind', 'html5', 'css', 'javascript'],
-  ['kafka', 'rabbitmq', 'redis', 'postgresql', 'mysql', 'docker', 'kubernetes', 'aws', 'azure', 'terraform', 'githubactions', 'jenkins', 'langchain', 'openai', 'claude'],
+  ['kafka', 'rabbitmq', 'redis', 'postgresql', 'mysql', 'docker', 'kubernetes', 'aws', 'azure', 'terraform', 'githubactions', 'jenkins', 'langchain', 'huggingface'],
 ];

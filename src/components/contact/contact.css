@@ -70,3 +70,4 @@
 
 @media (min-width: 700px) { .contact-form__row { grid-template-columns: 1fr 1fr; } }
 @media (min-width: 1000px) { .contact__grid { grid-template-columns: 1fr 1.1fr; gap: clamp(60px, 8vw, 120px); } }
+.contact-form__code { flex-basis: 100%; margin-top: 2px; text-transform: none; letter-spacing: 0.04em; opacity: 0.8; }

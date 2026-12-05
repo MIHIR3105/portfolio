@@ -101,6 +101,8 @@ test('email service failures are reported as errors, never as success', async ()
   failWith = Object.assign(new Error('x'), { code: 'E_SENDER_DOMAIN_NOT_AVAILABLE' });
   const res = await handleContact(req(good), env);
   assert.equal(res.status, 503);
-  assert.equal(((await res.json()) as { ok: boolean }).ok, false);
+  const body = (await res.json()) as { ok: boolean; code?: string };
+  assert.equal(body.ok, false);
+  assert.equal(body.code, 'E_SENDER_DOMAIN_NOT_AVAILABLE'); // surfaced so the owner can diagnose from the page
   assert.equal(mapSendError(Object.assign(new Error('x'), { code: 'E_RATE_LIMIT_EXCEEDED' })).status, 429);
 });
